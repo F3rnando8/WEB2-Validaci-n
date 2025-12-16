@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Tipografía profesional */
+    font-family: 'Montserrat', sans-serif;
+    /* Fondo oscuro profundo (negro a gris oscuro) */
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-wrapper {
+    /* Fondo del formulario oscuro */
+    background: #2c2c2c;
+    padding: 2.5rem;
+    border-radius: 12px;
+    /* Sombra más definida */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+h1 {
+    /* Color de acento Ámbar/Dorado */
+    color: #ffc107;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a0a0a0;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #f0f0f0;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"] {
+    width: 100%;
+    padding: 0.9rem;
+    /* Fondo de input más oscuro */
+    background: #3c3c3c;
+    /* Borde sutil */
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    /* Borde de enfoque Ámbar */
+    border-color: #ffc107;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.3);
+}
+
+input.valid {
+    /* Color de éxito: Verde profesional */
+    border-color: #4caf50;
+}
+
+input.invalid {
+    /* Color de error: Rojo tenue */
+    border-color: #f44336;
+}
+
+.error-message {
+    display: none;
+    color: #f44336;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
+
+.form-group.error .error-message {
+    display: block;
+}
+
+.success-icon {
+    position: absolute;
+    right: 1rem;
+    top: 2.8rem;
+    color: #4caf50;
+    font-size: 1.2rem;
+    display: none;
+    font-weight: bold;
+}
+
+.form-group.valid .success-icon {
+    display: block;
+}
+
+/* =====================================
+   REQUISITOS DE CONTRASEÑA
+   ===================================== */
+.password-requirements {
+    margin-top: 0.8rem;
+    padding: 0.8rem;
+    /* Fondo de requisitos más claro que el formulario */
+    background: #353535;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    border: 1px solid #4a4a4a;
+}
+
+.requirement {
+    margin: 0.3rem 0;
+    color: #a0a0a0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.req-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #6c757d; 
+    text-align: center;
+    line-height: 12px;
+    color: transparent; 
+    transition: all 0.3s ease;
+}
+
+.requirement.met {
+    /* Texto verde de éxito */
+    color: #4caf50;
+}
+
+.requirement.met .req-icon {
+    border-color: #4caf50;
+    background: #4caf50;
+    color: white;
+}
+
+.requirement.met .req-icon::before {
+    content: '✓';
+    font-size: 10px;
+}
+
+/* =====================================
+   CHECKBOX Y BOTÓN
+   ===================================== */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-top: 0.2rem;
+    transform: scale(1.2);
+    /* Color de acento Ámbar */
+    accent-color: #ffc107; 
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+    color: #f0f0f0;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    /* Botón de envío Ámbar */
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    color: #333; /* Texto oscuro para contraste */
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1.5rem;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+}
+
+.submit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: #505050;
+}
+
+/* =====================================
+   RESUMEN DE ENVÍO
+   ===================================== */
+.form-summary {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    /* Fondo de resumen de éxito, oscuro */
+    background: #2f4f4f; 
+    border-radius: 8px;
+    border-left: 4px solid #4caf50;
+    display: none;
+    color: #e0e0e0;
+}
+
+.form-summary.show {
+    display: block;
+}
+
+.form-summary h3 {
+    color: #a5d6a7; /* Verde claro de éxito */
+    margin-bottom: 0.5rem;
+}
+
+.form-summary p {
+    color: #e0e0e0;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .form-wrapper {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}
